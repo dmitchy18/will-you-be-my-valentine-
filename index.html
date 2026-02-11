@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+
+  background:linear-gradient(-45deg,#ffdde1,#ee9ca7,#ffc0cb,#fff0f3);
+  background-size:400% 400%;
+  animation:gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Floating items */
+.float{
+  position:absolute;
+  animation:floatUp linear infinite;
+  opacity:.6;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(100vh) rotate(0);opacity:0;}
+  50%{opacity:.8;}
+  100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}
+}
+
+/* Card */
+.card{
+  background:rgba(193,18,31,.95);
+  color:white;
+  padding:50px;
+  border-radius:25px;
+  text-align:center;
+  width:420px;
+  z-index:2;
+  position:relative;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 30px rgba(255,0,60,.5);}
+  50%{box-shadow:0 0 60px rgba(255,0,90,1);}
+  100%{box-shadow:0 0 30px rgba(255,0,60,.5);}
+}
+
+button{
+  padding:12px 28px;
+  font-size:16px;
+  border-radius:30px;
+  border:none;
+  margin:10px;
+  cursor:pointer;
+}
+
+#yes{
+  background:white;
+  color:#c1121f;
+  font-weight:bold;
+}
+
+#yes:hover{transform:scale(1.2);}
+
+/* WHITE NO BUTTON */
+#no{
+  background:white;
+  color:#c1121f;
+  border:none;
+  position:absolute;
+  font-weight:bold;
+}
+
+/* Envelope */
+.envelope{
+  font-size:80px;
+  animation:pop 1s ease;
+}
+
+@keyframes pop{
+  0%{transform:scale(0);}
+  100%{transform:scale(1);}
+}
+
+/* Music button */
+#musicBtn{
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  padding:10px 18px;
+  border-radius:25px;
+  background:#c1121f;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="c:\Users\Admin\OneDrive\Desktop\snooze.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="playMusic()">🎵 Play Music</button>
+
+<div class="card">
+  <h1>Will You Be My Valentine? ❤️</h1>
+  <p>I love you with my all,will you be my valentine? Err fine boy??🤍</p>
+  <p>Try to say no and see</p>
+
+  <button id="yes" onclick="yesClicked()">Yes babyyy ❤️</button>
+  <button id="no">No 🤍</button>
+</div>
+
+<script>
+const noBtn=document.getElementById("no");
+
+/* Move NO button */
+function moveButton(){
+  const card=document.querySelector(".card");
+  const r=card.getBoundingClientRect();
+  noBtn.style.left=Math.random()*(r.width-100)+"px";
+  noBtn.style.top=Math.random()*(r.height-40)+"px";
+}
+noBtn.onmouseover=moveButton;
+noBtn.onclick=moveButton;
+
+/* Music */
+function playMusic(){
+  document.getElementById("music").play();
+}
+
+/* YES clicked */
+function yesClicked(){
+  playMusic();
+
+  document.querySelector(".card").innerHTML=`
+    <div class="envelope">💌</div>
+    <h1>YAYYY ❤️</h1>
+    <p>I knew you'd say yes 😍</p>
+    <p>Thanks for being my valentine! Love you to the moon and back! 🌙💕</p>
+  `;
+  confetti();
+}
+
+/* Floating items */
+const icons=["❤️","🧸","🌹","✨","💖"];
+
+function createFloat(){
+  const d=document.createElement("div");
+  d.className="float";
+  d.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+  d.style.left=Math.random()*100+"vw";
+  d.style.fontSize=(Math.random()*25+15)+"px";
+  d.style.animationDuration=(Math.random()*5+5)+"s";
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),9000);
+}
+setInterval(createFloat,400);
+
+/* Confetti */
+function confetti(){
+  for(let i=0;i<70;i++){
+    const c=document.createElement("div");
+    c.className="float";
+    c.innerHTML="🎉";
+    c.style.left=Math.random()*100+"vw";
+    c.style.fontSize="20px";
+    c.style.animationDuration="3s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
